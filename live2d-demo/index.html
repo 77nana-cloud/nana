@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>七番星 - 角色互动</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+            background: linear-gradient(135deg, #fafafa 0%, #f0f0f0 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            text-align: center;
+            max-width: 400px;
+        }
+        
+        h1 {
+            color: #333;
+            font-size: 1.8rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 5px;
+        }
+        
+        .subtitle {
+            color: #888;
+            font-size: 0.85rem;
+            margin-bottom: 30px;
+        }
+        
+        /* 角色容器 */
+        .character-wrapper {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            margin: 0 auto;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .character-wrapper:hover {
+            transform: scale(1.02);
+        }
+        
+        .character-wrapper:active {
+            transform: scale(0.98);
+        }
+        
+        /* 角色图片 */
+        .character-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            /* 呼吸动画 */
+            animation: breathe 3s ease-in-out infinite;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+        
+        /* 呼吸动画 */
+        @keyframes breathe {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                transform: translateY(-8px) scale(1.02);
+            }
+        }
+        
+        /* 点击反应动画 */
+        .character-img.clicked {
+            animation: clickBounce 0.5s ease;
+        }
+        
+        @keyframes clickBounce {
+            0% { transform: scale(1); }
+            30% { transform: scale(1.15) rotate(-3deg); }
+            60% { transform: scale(0.95) rotate(2deg); }
+            100% { transform: scale(1); }
+        }
+        
+        /* 互动提示 */
+        .hint {
+            margin-top: 20px;
+            color: #aaa;
+            font-size: 0.85rem;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        /* 底部文字 */
+        .message {
+            margin-top: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        
+        .message-text {
+            color: #555;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        
+        .tag {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 5px 12px;
+            background: #f5f5f5;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>七番星</h1>
+        <p class="subtitle">温暖 · 陪伴 · 真实</p>
+        
+        <div class="character-wrapper" onclick="onCharacterClick()">
+            <img src="character.png" alt="角色" class="character-img" id="character">
+        </div>
+        
+        <div class="hint">👆 点一点我 ✨</div>
+        
+        <div class="message">
+            <div class="message-text" id="message">
+                你好呀！我是来自羊毛国度的小精灵。<br>
+                很高兴认识你 🧸
+            </div>
+            <div class="tag">可持续材质 · 手工制作</div>
+        </div>
+    </div>
+    
+    <script>
+        // 点击反应
+        const messages = [
+            "哎呀被你点到了！好开心 💕",
+            "再点我一下嘛~",
+            "谢谢你呀！",
+            "我们做好朋友吧！",
+            "今天也要开心哦！",
+            "感受到我的温暖了吗？"
+        ];
+        
+        let clickCount = 0;
+        
+        function onCharacterClick() {
+            const img = document.getElementById('character');
+            const msgEl = document.getElementById('message');
+            
+            // 点击动画
+            img.classList.add('clicked');
+            setTimeout(() => {
+                img.classList.remove('clicked');
+            }, 500);
+            
+            // 切换消息
+            clickCount++;
+            const msgIndex = clickCount % messages.length;
+            msgEl.innerHTML = messages[msgIndex];
+        }
+        
+        // 页面加载完成
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('七番星角色互动Demo已加载 ✨');
+        });
+    </script>
+</body>
+</html>
